@@ -50,13 +50,22 @@ void displayBoard(int board[MAX][MAX],
 
     printf("\n       ");
 
+    // Display column numbers
     for (j = 0; j < cols; j++)
     {
         printf("%4d", j + 1);
     }
 
+    printf("\n       ");
+
+    for (j = 0; j < cols; j++)
+    {
+        printf("----");
+    }
+
     printf("\n");
 
+    // Display rows and cards
     for (i = 0; i < rows; i++)
     {
         printf("Row %d: ", i + 1);
@@ -76,7 +85,7 @@ void displayBoard(int board[MAX][MAX],
         printf("\n");
     }
 
-    printf("\n");
+    printf("\n* = Hidden card\n");
 }
 
 // Read and validate input
