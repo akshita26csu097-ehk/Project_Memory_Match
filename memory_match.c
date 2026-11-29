@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -80,17 +79,23 @@ void displayBoard(int board[MAX][MAX],
 // Read and validate input
 int readNumber(int min, int max)
 {
-    int number, ch;
+    int number, ch, valid;
 
     while (1)
     {
+        valid = 1;
+
         if (scanf("%d", &number) == 1)
         {
             while ((ch = getchar()) != '\n' && ch != EOF)
             {
+                if (ch != ' ' && ch != '\t')
+                {
+                    valid = 0;
+                }
             }
 
-            if (number >= min && number <= max)
+            if (valid == 1 && number >= min && number <= max)
             {
                 return number;
             }
@@ -100,11 +105,11 @@ int readNumber(int min, int max)
             while ((ch = getchar()) != '\n' && ch != EOF)
             {
             }
+        }
 
-            if (ch == EOF)
-            {
-                exit(0);
-            }
+        if (ch == EOF)
+        {
+            exit(0);
         }
 
         printf("Invalid input. Enter a number from %d to %d: ",
@@ -123,6 +128,9 @@ void instructions()
     printf("5. Each correct match gives 100 points.\n");
     printf("6. Each incorrect match deducts 10 points.\n");
     printf("7. Match all pairs in minimum moves to win.\n");
+    printf("8. You cannot select an already matched card.\n");
+    printf("9. Your score cannot fall below zero.\n");
+    printf("10. Choose Easy, Medium or Hard to begin.\n");
 }
 
 // Main game function
@@ -276,6 +284,9 @@ int main()
     {
         printf("\n================================\n");
         printf("          MEMORY MATCH          \n");
+        printf("================================\n");
+
+        printf("    Test Your Memory Skills!\n");
         printf("================================\n");
 
         printf("1. Play Game\n");
