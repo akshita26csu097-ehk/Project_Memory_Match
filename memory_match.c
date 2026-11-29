@@ -224,14 +224,14 @@ void playGame()
         // Check whether cards match
         if (board[r1][c1] == board[r2][c2])
         {
-            printf("Correct Match!\n");
+            printf("Correct Match! +100 points\n");
 
             matches++;
             score = score + 100;
         }
         else
         {
-            printf("Incorrect Match!\n");
+            printf("Incorrect Match! 10-point penalty\n");
 
             revealed[r1][c1] = 0;
             revealed[r2][c2] = 0;
@@ -262,7 +262,8 @@ void playGame()
     printf("Congratulations! You won the game.\n");
     printf("Total moves: %d\n", moves);
     printf("Total matched pairs: %d\n", matches);
-    printf("Final score: %d\n", score);
+    printf("Minimum possible moves: %d\n", totalPairs);
+    printf("Extra moves taken: %d\n", moves - totalPairs);
 }
 
 // Main function
