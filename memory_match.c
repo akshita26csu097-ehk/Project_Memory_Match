@@ -15,12 +15,14 @@ void generateBoard(int board[MAX][MAX], int rows, int cols)
     // Generate pairs
     for (i = 0; i < total; i++)
     {
+        // Integer division generates two copies of each number
         numbers[i] = i / 2 + 1;
     }
 
     // Shuffle the numbers
     for (i = total - 1; i > 0; i--)
     {
+        // Select a random index for swapping
         j = rand() % (i + 1);
 
         temp = numbers[i];
@@ -33,6 +35,7 @@ void generateBoard(int board[MAX][MAX], int rows, int cols)
     {
         for (j = 0; j < cols; j++)
         {
+            // Transfer shuffled numbers into the game board
             board[i][j] = numbers[k];
             k++;
         }
